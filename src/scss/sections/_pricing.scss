@@ -1,0 +1,240 @@
+.pricing-section {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.pricing-section__title {
+  background-color: #333;
+  padding: 25px;
+  color: $gray-medium;
+  margin-bottom: 20px;
+  font-weight: normal;
+  text-transform: uppercase;
+  margin-top: 0;
+  border-top: 1px solid $primary-cyan;
+  background: linear-gradient(to right, $gray-light, $white);
+  width: 100%;
+}
+
+.pricing-table-container {
+  padding: 0 20px;
+  margin: 0;
+}
+
+.pricing-table {
+  background: $white;
+  overflow: hidden;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.table-header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 150px;
+  gap: 20px;
+  padding: $spacing-sm 30px;
+  background-color: $gray-light;
+  font-weight: 500;
+  color: #757575;
+  font-size: $font-size-base;
+
+  @media (max-width: $tablet) {
+    display: none;
+  }
+}
+
+.table-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 150px;
+  gap: 20px;
+  padding: $spacing-sm 30px;
+  border-bottom: 1px solid #f0f0f0;
+  align-items: center;
+  transition: background-color $transition-fast;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: #fafafa;
+  }
+
+  @media (max-width: $tablet) {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 20px;
+  }
+}
+
+.service-name {
+  font-weight: 500;
+  color: #333;
+
+  @media (max-width: $tablet) {
+    font-size: $font-size-lg;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+}
+
+.price {
+  color: #666;
+
+  @media (max-width: $tablet) {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+
+    &::before {
+      content: 'Цена:';
+      font-weight: 600;
+      color: #999;
+    }
+  }
+}
+
+.timeframe {
+  color: #666;
+
+  @media (max-width: $tablet) {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+
+    &::before {
+      content: 'Срок:';
+      font-weight: 600;
+      color: #999;
+    }
+  }
+}
+
+.pricing-slider {
+  display: none;
+
+  @media (max-width: $mobile) {
+    display: block !important;
+    overflow: hidden;
+    width: 100%;
+    padding: 0 $spacing-sm 20px $spacing-sm;
+
+    .swiper-slide {
+      width: 280px !important;
+      flex-shrink: 0;
+      height: auto;
+    }
+  }
+}
+
+.price-card {
+  background-color: $white;
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #eaeaea;
+}
+
+.price-card__category {
+  color: #999999;
+  font-size: $font-size-base;
+  margin-bottom: $spacing-xs;
+}
+
+.price-card__title {
+  color: #333;
+  font-size: $font-size-lg;
+  font-weight: 500;
+  margin-bottom: $spacing-md;
+  line-height: 1.4;
+}
+
+.price-card__info {
+  margin-bottom: $spacing-sm;
+}
+
+.price-card__info-label {
+  color: #999999;
+  font-size: $font-size-base;
+  margin-bottom: 4px;
+}
+
+.price-card__info-value {
+  color: #333;
+  font-size: $font-size-lg;
+  font-weight: 500;
+}
+
+.price-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: $spacing-md;
+}
+
+.price-card__btn {
+  background-color: #ff4d88;
+  color: $white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: $font-size-base;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color $transition-fast;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+
+  &:hover {
+    background-color: #ff3377;
+  }
+}
+
+.price-card__btn-arrow {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.pricing-info-container {
+  padding: 0 20px;
+  margin-top: 30px;
+}
+
+.pricing-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.pricing-info__text {
+  width: 500px;
+  text-align: left;
+  margin: 0;
+  font-size: $font-size-base;
+  color: #666;
+  line-height: 20px;
+
+  @media (max-width: $tablet) {
+    width: 100%;
+  }
+}
+
+.commercial-offer {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  color: #333;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: $font-size-lg;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $primary-pink;
+  }
+}

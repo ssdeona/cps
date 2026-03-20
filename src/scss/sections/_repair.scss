@@ -1,0 +1,130 @@
+.repair {
+  margin: $spacing-xl 0;
+}
+
+.repair__list {
+  padding-left: 30px;
+  padding-right: 30px;
+  display: grid;
+  gap: $spacing-sm;
+  overflow: hidden;
+  transition: max-height $transition-base;
+
+  @media (min-width: $desktop) {
+    grid-template-columns: repeat(4, 1fr);
+    max-height: 140px;
+
+    &.open {
+      max-height: 680px;
+    }
+  }
+
+  @media (min-width: $tablet + 1) and (max-width: $desktop - 1) {
+    grid-template-columns: repeat(3, 1fr);
+    max-height: 140px;
+
+    &.open {
+      max-height: 680px;
+    }
+  }
+
+  @media (max-width: $mobile) {
+    display: none;
+  }
+}
+
+.repair-item {
+  background: $white;
+  padding: 20px;
+  border-radius: 10px;
+  position: relative;
+  cursor: pointer;
+  transition: $transition-fast;
+  min-height: 140px;
+  display: flex;
+  align-items: flex-start;
+  border: 1px solid #eaeaea;
+
+  &:hover {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.repair-item__name {
+  display: block;
+  font-size: $font-size-lg;
+  font-weight: 500;
+  line-height: 24px;
+  max-width: 180px;
+}
+
+.repair-item__icon {
+  position: absolute;
+  right: $spacing-sm;
+  bottom: $spacing-sm;
+  width: 32px;
+  height: 32px;
+  background: none;
+  color: $primary-cyan;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.repair-slider {
+  display: none;
+
+  @media (max-width: $mobile) {
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    padding-left: $spacing-sm;
+
+    .swiper-slide {
+      width: 240px !important;
+      flex-shrink: 0;
+    }
+
+    .repair-item {
+      height: auto;
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 64px;
+      height: 100%;
+      background: linear-gradient(to right, rgba($gray-light, 0), $gray-light);
+      z-index: 10;
+      pointer-events: none;
+    }
+  }
+}
+
+.repair__toggle {
+  margin-top: $spacing-sm;
+  background: none;
+  border: none;
+  font-size: $font-size-lg;
+  color: $gray-medium;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: 0;
+  position: relative;
+  padding-left: 20px;
+
+  @media (max-width: $mobile) {
+    display: none !important;
+  }
+}

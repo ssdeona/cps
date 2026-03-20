@@ -1,0 +1,117 @@
+.brands {
+  margin: 0;
+}
+
+.brands__title {
+  background-color: #333;
+  padding: 25px;
+  color: $gray-medium;
+  margin-bottom: 20px;
+  font-weight: normal;
+  text-transform: uppercase;
+  margin-top: 0;
+  border-top: 1px solid $primary-cyan;
+  background: linear-gradient(to right, $gray-light, $white);
+  width: 100%;
+}
+
+.brands__list {
+  padding-left: 30px;
+  padding-right: 30px;
+  display: grid;
+  gap: $spacing-sm;
+  overflow: hidden;
+  transition: max-height $transition-base;
+
+  @media (min-width: $desktop) {
+    grid-template-columns: repeat(4, 1fr);
+    max-height: 170px;
+
+    &.open {
+      max-height: 300px;
+    }
+  }
+
+  @media (min-width: $tablet + 1) and (max-width: $desktop - 1) {
+    grid-template-columns: repeat(3, 1fr);
+    max-height: 175px;
+
+    &.open {
+      max-height: 400px;
+    }
+  }
+
+  @media (max-width: $mobile) {
+    display: none;
+  }
+}
+
+.brand {
+  background: $white;
+  border: 1px solid #eaeaea;
+  border-radius: 6px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 $spacing-sm;
+  text-decoration: none;
+  transition: box-shadow $transition-fast;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+
+  img {
+    max-width: 80px;
+    max-height: 40px;
+    object-fit: contain;
+  }
+}
+
+.brands-slider {
+  display: none;
+
+  @media (max-width: $mobile) {
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    padding-left: $spacing-sm;
+
+    .swiper-slide {
+      width: 240px !important;
+      flex-shrink: 0;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 64px;
+      height: 100%;
+      background: linear-gradient(to right, rgba($gray-light, 0), $gray-light);
+      z-index: 10;
+      pointer-events: none;
+    }
+  }
+}
+
+.brands__toggle {
+  margin-top: $spacing-sm;
+  background: none;
+  border: none;
+  font-size: $font-size-lg;
+  color: $gray-medium;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: 0;
+  position: relative;
+  padding-left: 20px;
+
+  @media (max-width: $mobile) {
+    display: none;
+  }
+}
